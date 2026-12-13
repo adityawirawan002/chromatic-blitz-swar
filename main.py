@@ -2,6 +2,7 @@ import os
 
 _BIT = tuple(1 << i for i in range(32))
 _BS = tuple(str(i).encode() for i in range(32))
+_STR = tuple(str(i) for i in range(33))
 _LP = None
 
 
@@ -703,6 +704,7 @@ def solve_component(adj_b, mask, is_full=False):
                 return lb
 
     work_mask = mask
+    ladj_get = ladj.__getitem__
     changed = True
     while changed and work_mask:
         changed = False
@@ -710,7 +712,7 @@ def solve_component(adj_b, mask, is_full=False):
         while t:
             lsb = t & -t
             t ^= lsb
-            if (ladj[lsb] & work_mask).bit_count() < lb:
+            if (ladj_get(lsb) & work_mask).bit_count() < lb:
                 work_mask ^= lsb
                 changed = True
     if not work_mask or work_mask.bit_count() <= lb:
@@ -780,6 +782,7 @@ def _parse_and_solve(raw):
     use_lp = len(raw) > 512
     lp_get = _get_lp().__getitem__ if use_lp else None
     bit = _BIT
+    str_tbl = _STR
     for _ in range(T):
         hdr = lines[idx].split()
         n = int(hdr[0])
@@ -787,6 +790,10 @@ def _parse_and_solve(raw):
         idx += 1
         if m == 0:
             out.append('1')
+            continue
+        if m == 1:
+            out.append('2')
+            idx += 1
             continue
         adj = [0] * n
         end = idx + m
@@ -811,7 +818,7 @@ def _parse_and_solve(raw):
                 adj[u] |= bit[v]
                 adj[v] |= bit[u]
         idx = end
-        out.append(str(solve_graph(n, adj)))
+        out.append(str_tbl[solve_graph(n, adj)])
     return '\n'.join(out) + '\n'
 
 

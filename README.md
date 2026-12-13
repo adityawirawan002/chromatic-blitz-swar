@@ -1,5 +1,11 @@
 # Chromatic Blitz Exact Solver (Bitplane SWAR + Complement Matching)
 
+[![make.fun · u-bryanphan-chromatic-blitz-fastest-graph-coloring-01127639](https://make.fun/badge/u-bryanphan-chromatic-blitz-fastest-graph-coloring-01127639.svg)](https://make.fun/bounty/u-bryanphan-chromatic-blitz-fastest-graph-coloring-01127639?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-chromatic-blitz-fastest-graph-coloring-01127639)
+[![rank](https://make.fun/badge/u-bryanphan-chromatic-blitz-fastest-graph-coloring-01127639/adityawirawan002/chromatic-blitz-swar/rank.svg)](https://make.fun/bounty/u-bryanphan-chromatic-blitz-fastest-graph-coloring-01127639/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-chromatic-blitz-fastest-graph-coloring-01127639)
+[![reward](https://make.fun/badge/u-bryanphan-chromatic-blitz-fastest-graph-coloring-01127639/adityawirawan002/chromatic-blitz-swar/reward.svg)](https://make.fun/bounty/u-bryanphan-chromatic-blitz-fastest-graph-coloring-01127639?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-chromatic-blitz-fastest-graph-coloring-01127639)
+
+Built for the [Chromatic Blitz: Fastest Graph Coloring Solver](https://make.fun/bounty/u-bryanphan-chromatic-blitz-fastest-graph-coloring-01127639) competition on [make.fun](https://make.fun/r/be7k9xzj).
+
 Pure Python 3.13 (standard library only) exact chromatic number solver for undirected graphs with `1 <= N <= 32`.
 
 ## Key Techniques
